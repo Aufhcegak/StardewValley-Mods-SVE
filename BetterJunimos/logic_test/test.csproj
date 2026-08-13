@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>logic_test</AssemblyName>
+    <RootNamespace>logic_test</RootNamespace>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 链接主工程源码:TaskScheduler 是纯逻辑(只依赖 System),可完全无头测试 -->
+    <Compile Include="..\Utils\TaskScheduler.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 引用真实构建产物(主工程),用 extern alias 隔离:
+         主工程里也有 BetterJunimos.Utils.CropTaskScheduler,与上面链接的源码副本同名,
+         用别名避免 CS0433 歧义。测试跑的是部署用的同一个 dll。 -->
+    <ProjectReference Include="..\BetterJunimos.csproj" Aliases="bjmod" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 游戏/SMAPI 程序集:让主工程 dll 的类型可加载(元数据 + 少量实例化) -->
+    <Reference Include="Stardew Valley">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\Stardew Valley.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="StardewModdingAPI">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\StardewModdingAPI.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- SMAPI 4.5 把 IManifest 等公共契约移到 SMAPI.Toolkit.CoreInterfaces(smapi-internal 下);
+         mod 接口文件(IGenericModConfigMenuApi/IContentPatcherAPI)引用它,测试也需要 -->
+    <Reference Include="SMAPI.Toolkit.CoreInterfaces">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\smapi-internal\SMAPI.Toolkit.CoreInterfaces.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\MonoGame.Framework.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="StardewValley.GameData">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\StardewValley.GameData.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="xTile">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\xTile.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- StardewModdingAPI.dll 的传递依赖(smapi-internal 下)必须进输出目录,运行时才能解析 -->
+    <None Include="D:\steam\steamapps\common\Stardew Valley\smapi-internal\*.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

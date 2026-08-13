@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>logic_test</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../AnimalLedger.cs" />
+    <Compile Include="../LedgerAnimal.cs" />
+    <Compile Include="../FarmAnimalCatalog.cs" />
+    <Compile Include="../UpgradeSystem.cs" />
+    <Compile Include="../BarnSaveData.cs" />
+    <Compile Include="../RoomDefinitions.cs" />
+    <Compile Include="../SveAnimalCatalog.cs" />
+    <Compile Include="../AddItemSimulator.cs" />
+    <!-- 2026-08-11 新增:联机状态合并纯逻辑 / 中枢快照 / 地图构建(可无头验证结构不变量) -->
+    <Compile Include="../SyncStateLogic.cs" />
+    <!-- 2026-08-13 新增:访客取货防重复锁(纯逻辑) -->
+    <Compile Include="../GuestTakeGuard.cs" />
+    <Compile Include="../HubSnapshotBuilder.cs" />
+    <Compile Include="../HubMenuState.cs" />
+    <Compile Include="../BarnMapRecipe.cs" />
+    <Compile Include="../AnimalBarnLocations.cs" />
+    <Compile Include="../LobbyMapBuilder.cs" />
+    <Compile Include="../HallMapBuilder.cs" />
+    <Compile Include="../RoomMapBuilder.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 游戏本体 DLL(仅编译期/纯类型使用;测试进程不初始化 Game1) -->
+    <Reference Include="xTile">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\xTile.dll</HintPath>
+    </Reference>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\MonoGame.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="StardewModdingAPI">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\StardewModdingAPI.dll</HintPath>
+    </Reference>
+    <Reference Include="Stardew Valley">
+      <HintPath>D:\steam\steamapps\common\Stardew Valley\Stardew Valley.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
